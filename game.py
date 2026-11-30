@@ -191,6 +191,8 @@ class Particle(pygame.sprite.Sprite):
     @classmethod
     def acquire(cls, x: float, y: float, vx: float, vy: float,
                 life: float, color: tuple[int, int, int], size: float) -> Particle:
+        if cls._pool is None:
+            cls._pool = []
         p = cls._pool.pop() if cls._pool else cls.__new__(cls)
         pygame.sprite.Sprite.__init__(p)
         p.x = x
